@@ -42,8 +42,23 @@ function ChartPanel() {
       </div>
       <div className="h-36 rounded-xl border border-white/8 bg-[radial-gradient(circle_at_top_left,rgba(110,231,255,0.1),transparent_40%)] p-4">
         <svg viewBox="0 0 100 60" className="h-full w-full" aria-label="Line chart showing AI signal quality">
-          <path d="M0 50 C10 46, 18 36, 26 34 S40 28, 48 32 S64 48, 72 40 S86 20, 100 12" fill="none" stroke="#6EE7FF" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M0 50 C10 46, 18 36, 26 34 S40 28, 48 32 S64 48, 72 40 S86 20, 100 12 L100 60 L0 60 Z" fill="url(#gradient)" opacity="0.18" />
+          <motion.path
+            d="M0 50 C10 46, 18 36, 26 34 S40 28, 48 32 S64 48, 72 40 S86 20, 100 12"
+            fill="none"
+            stroke="#6EE7FF"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.95 }}
+            transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <motion.path
+            d="M0 50 C10 46, 18 36, 26 34 S40 28, 48 32 S64 48, 72 40 S86 20, 100 12 L100 60 L0 60 Z"
+            fill="url(#gradient)"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.2 }}
+            transition={{ duration: 1.1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          />
           <defs>
             <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stopColor="#6EE7FF" />
@@ -131,11 +146,18 @@ export function DashboardPanel() {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96 }}
-      animate={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1, y: [0, -1.1, 0] }}
-      transition={shouldReduceMotion ? { duration: 0.7, ease: [0.22, 1, 0.36, 1] } : { duration: 7.2, ease: [0.22, 1, 0.36, 1], repeat: Infinity, repeatType: "mirror" }}
+      animate={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 1, scale: 1, y: [0, -1.8, 0], rotate: [0, 0.2, 0] }}
+      transition={shouldReduceMotion ? { duration: 0.7, ease: [0.22, 1, 0.36, 1] } : { duration: 7.8, ease: [0.22, 1, 0.36, 1], repeat: Infinity, repeatType: "mirror" }}
+      whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.008, rotate: -0.1 }}
       className="relative h-full overflow-hidden rounded-[1.7rem] border border-white/10 bg-[linear-gradient(135deg,rgba(17,24,39,0.95),rgba(7,11,20,0.92))] p-3 shadow-[0_24px_80px_rgba(3,8,20,0.45)] backdrop-blur-2xl"
     >
-      <div className="flex h-full gap-3">
+      <motion.div
+        className="pointer-events-none absolute inset-0 rounded-[inherit]"
+        animate={shouldReduceMotion ? { opacity: 0.22 } : { opacity: [0.18, 0.34, 0.18] }}
+        transition={shouldReduceMotion ? { duration: 0.7 } : { duration: 5.4, ease: [0.22, 1, 0.36, 1], repeat: Infinity, repeatType: "mirror" }}
+        style={{ background: "radial-gradient(circle at top left, rgba(110,231,255,0.2), transparent 42%), radial-gradient(circle at bottom right, rgba(124,92,252,0.16), transparent 38%)" }}
+      />
+      <div className="relative flex h-full gap-3">
         <aside className="flex w-48 flex-col justify-between rounded-[1.25rem] border border-white/10 bg-slate-950/60 p-4">
           <div>
             <div className="mb-7 flex items-center gap-3 text-sm font-semibold tracking-[0.2em] text-slate-200 uppercase">

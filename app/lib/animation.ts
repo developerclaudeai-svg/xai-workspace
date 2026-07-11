@@ -9,7 +9,6 @@ export type HeroVisualState = {
   progress: number;
   stage: number;
   connectionOpacity: number;
-  structureScale: number;
   panelOpacity: number;
   cameraZoom: number;
   sceneScale: number;
@@ -37,7 +36,6 @@ export function getVisualState(progress: number): HeroVisualState {
       progress: eased,
       stage: 1,
       connectionOpacity: 0,
-      structureScale: 0.84 + eased * 0.02,
       panelOpacity: 0,
       cameraZoom: 1 - eased * 0.02,
       sceneScale: 1 + eased * 0.01,
@@ -51,7 +49,6 @@ export function getVisualState(progress: number): HeroVisualState {
       progress: eased,
       stage: 2,
       connectionOpacity: clamp(networkProgress, 0, 1),
-      structureScale: 0.86 + networkProgress * 0.04,
       panelOpacity: 0,
       cameraZoom: 0.98 - networkProgress * 0.03,
       sceneScale: 1.01 + networkProgress * 0.015,
@@ -65,7 +62,6 @@ export function getVisualState(progress: number): HeroVisualState {
       progress: eased,
       stage: 3,
       connectionOpacity: 1,
-      structureScale: 0.9 + geometryProgress * 0.08,
       panelOpacity: 0,
       cameraZoom: 0.95 - geometryProgress * 0.02,
       sceneScale: 1.025 + geometryProgress * 0.015,
@@ -79,7 +75,6 @@ export function getVisualState(progress: number): HeroVisualState {
       progress: eased,
       stage: 4,
       connectionOpacity: 1,
-      structureScale: 0.98 + assemblyProgress * 0.08,
       panelOpacity: clamp(assemblyProgress, 0, 1),
       cameraZoom: 0.93 - assemblyProgress * 0.025,
       sceneScale: 1.04 + assemblyProgress * 0.015,
@@ -91,7 +86,6 @@ export function getVisualState(progress: number): HeroVisualState {
     progress: eased,
     stage: 5,
     connectionOpacity: 1,
-    structureScale: 1.06,
     panelOpacity: 1,
     cameraZoom: 0.905,
     sceneScale: 1.055,

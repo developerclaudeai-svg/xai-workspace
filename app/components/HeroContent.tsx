@@ -11,8 +11,8 @@ export default function HeroContent() {
   return (
     <motion.div
       initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      animate={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      animate={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 1, y: [0, -2.5, 0] }}
+      transition={shouldReduceMotion ? { duration: 0.8, ease: [0.22, 1, 0.36, 1] } : { duration: 6.5, ease: [0.22, 1, 0.36, 1], repeat: Infinity, repeatType: "mirror" }}
       className="max-w-2xl"
     >
       <motion.p

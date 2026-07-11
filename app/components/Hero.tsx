@@ -18,12 +18,19 @@ export default function Hero() {
           <div className="grid w-full items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <HeroContent />
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
-              animate={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full"
+              initial={shouldReduceMotion ? false : { opacity: 0, x: 24, scale: 0.98 }}
+              animate={shouldReduceMotion ? { opacity: 1, x: 0, scale: 1 } : { opacity: 1, x: 0, scale: 1 }}
+              transition={shouldReduceMotion ? { duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] } : { duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative w-full"
             >
-              <HeroScene />
+              <motion.div
+                animate={shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 1, y: [0, -3, 0], scale: [1, 1.008, 1], rotate: [0, 0.25, 0] }}
+                transition={shouldReduceMotion ? { duration: 0.7, ease: [0.22, 1, 0.36, 1] } : { duration: 6.8, ease: [0.22, 1, 0.36, 1], repeat: Infinity, repeatType: "mirror" }}
+                whileHover={shouldReduceMotion ? undefined : { y: -4, scale: 1.01, rotate: -0.15 }}
+                className="w-full"
+              >
+                <HeroScene />
+              </motion.div>
             </motion.div>
           </div>
         </div>

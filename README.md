@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Xai – Intelligence Workspace
 
-## Getting Started
+Xai – Intelligence Workspace is a cinematic product experience that turns raw operational data into structured intelligence, actionable insight, and eventually automation. The experience is built as a narrative-driven landing page with scroll-triggered motion, a Three.js hero scene, and a polished interface that feels like a future command center rather than a static marketing site.
 
-First, run the development server:
+## Project overview
+
+The experience follows a simple narrative arc:
+
+1. Raw data appears as a floating particle field.
+2. The scene clusters and connects signals into an emerging network.
+3. The network resolves into structured geometry and dashboard elements.
+4. The interface reveals a workspace that can support real decisions and automation.
+
+## Technology stack
+
+- Next.js App Router with TypeScript
+- Tailwind CSS for layout and visual styling
+- Framer Motion for section transitions and micro-interactions
+- GSAP + ScrollTrigger for narrative scroll timing
+- React Three Fiber + Three.js for the hero scene and immersive previews
+
+## Local setup
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Key animation and interaction decisions
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Hero: A scroll-driven Three.js scene progresses from particles to geometry and panel assembly, with subtle pointer-responsive motion and ambient light shifts.
+- Insight Flow: A pinned narrative section uses staged cards and a dashboard preview to show the progression from ingestion to decision-ready insight.
+- Dashboard Preview: The preview panel subtly rotates and pulses as the user moves through the section, reinforcing the feeling of a live system.
+- Signature Interaction: The constellation scene uses calm motion and layered overlays to communicate how scattered signals become a coherent operating surface.
 
-## Learn More
+## Media and design links
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Demo video: TBD
+- Figma: TBD
